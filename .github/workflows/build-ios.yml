@@ -1,0 +1,24 @@
+name: Verify Twizted Studio iOS (Metal)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-14
+    steps:
+      - name: Checkout Repo & Submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build iOS Target (No Code Signing)
+        working-directory: ios
+        run: |
+          xcodebuild clean build \
+            -project TwiztedStudio.xcodeproj \
+            -scheme TwiztedStudio \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO
