@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Twizted Studio",
+    "slug": "twizted-studio",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "com.twiztedstudio.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#100D1B"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "com.twiztedstudio.app",
+      "supportsTablet": true
+    },
+    "plugins": [
+      "expo-sqlite",
+      [
+        "llama.rn",
+        {
+          "enableEntitlements": true,
+          "entitlementsProfile": "production",
+          "forceCxx20": true,
+          "enableOpenCL": true
+        }
+      ],
+      "expo-build-properties"
+    ]
+  }
+}
